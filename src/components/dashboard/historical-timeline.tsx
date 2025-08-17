@@ -4,8 +4,6 @@
 import { Activity } from "@/lib/types";
 import { ActivityCard } from "./activity-card";
 import { Bug, Droplets, FlaskConical, Wheat, Sprout } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
 
 const mockActivities: Activity[] = [
   {
@@ -60,21 +58,13 @@ const mockActivities: Activity[] = [
 
 
 function TimelineItem({ activity }: { activity: Activity }) {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const formattedDate = isClient
-    ? activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })
-    : null;
+  const formattedDate = activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
     <div className="relative grid md:grid-cols-[auto_1fr] md:gap-x-12 mb-12">
       <div className="md:text-right md:pr-12">
         <div className="text-sm text-muted-foreground h-5">
-           {formattedDate ? formattedDate : <Skeleton className="h-5 w-32" />}
+           {formattedDate}
         </div>
       </div>
       <div className="relative">

@@ -59,7 +59,7 @@ const mockActivities: Activity[] = [
 
 
 function TimelineItem({ activity }: { activity: Activity }) {
-  const [formattedDate, setFormattedDate] = useState("");
+  const [formattedDate, setFormattedDate] = useState<string | null>(null);
 
   useEffect(() => {
     setFormattedDate(activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }));
@@ -68,7 +68,7 @@ function TimelineItem({ activity }: { activity: Activity }) {
   return (
     <div className="relative grid md:grid-cols-[auto_1fr] md:gap-x-12 mb-12">
       <div className="md:text-right md:pr-12">
-        <p className="text-sm text-muted-foreground">{formattedDate}</p>
+        <p className="text-sm text-muted-foreground h-5">{formattedDate}</p>
       </div>
       <div className="relative">
         <div className="absolute top-1 -left-[34px] h-4 w-4 rounded-full bg-primary border-4 border-card"></div>

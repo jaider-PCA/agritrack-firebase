@@ -66,16 +66,20 @@ function TimelineItem({ activity }: { activity: Activity }) {
     setIsClient(true);
   }, []);
 
+  const formattedDate = isClient
+    ? activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })
+    : null;
+
   return (
     <div className="relative grid md:grid-cols-[auto_1fr] md:gap-x-12 mb-12">
       <div className="md:text-right md:pr-12">
-        <p className="text-sm text-muted-foreground h-5">
-           {isClient ? activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }) : <Skeleton className="h-5 w-32" />}
-        </p>
+        <div className="text-sm text-muted-foreground h-5">
+           {formattedDate ? formattedDate : <Skeleton className="h-5 w-32" />}
+        </div>
       </div>
       <div className="relative">
         <div className="absolute top-1 -left-[34px] h-4 w-4 rounded-full bg-primary border-4 border-card"></div>
-        {isClient ? <ActivityCard activity={activity} /> : <Skeleton className="h-48 w-full max-w-2xl" />}
+        <ActivityCard activity={activity} />
       </div>
     </div>
   );

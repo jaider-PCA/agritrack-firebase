@@ -97,9 +97,9 @@ export function ReportsDashboard() {
             </div>
             <div className="bg-muted/50 p-4 rounded-lg">
                 <p className="text-sm text-muted-foreground">Próxima Actividad</p>
-                <p className="text-lg font-bold text-primary mt-1">
+                <div className="text-lg font-bold text-primary mt-1">
                     <Badge>Cosecha - Lote 4</Badge>
-                </p>
+                </div>
             </div>
         </CardContent>
     </Card>

@@ -1,6 +1,10 @@
+
+"use client";
+
 import { Activity } from "@/lib/types";
 import { ActivityCard } from "./activity-card";
 import { Bug, Droplets, FlaskConical, Wheat, Sprout } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const mockActivities: Activity[] = [
   {
@@ -54,19 +58,31 @@ const mockActivities: Activity[] = [
 ];
 
 
+function TimelineItem({ activity }: { activity: Activity }) {
+  const [formattedDate, setFormattedDate] = useState("");
+
+  useEffect(() => {
+    setFormattedDate(activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, [activity.date]);
+
+  return (
+    <div className="relative grid md:grid-cols-[auto_1fr] md:gap-x-12 mb-12">
+      <div className="md:text-right md:pr-12">
+        <p className="text-sm text-muted-foreground">{formattedDate}</p>
+      </div>
+      <div className="relative">
+        <div className="absolute top-1 -left-[34px] h-4 w-4 rounded-full bg-primary border-4 border-card"></div>
+        <ActivityCard activity={activity} />
+      </div>
+    </div>
+  );
+}
+
 export function HistoricalTimeline() {
   return (
     <div className="relative pl-6 after:absolute after:inset-y-0 after:w-px after:bg-border after:left-0">
-      {mockActivities.map((activity, index) => (
-        <div key={activity.id} className="relative grid md:grid-cols-[auto_1fr] md:gap-x-12 mb-12">
-          <div className="md:text-right md:pr-12">
-            <p className="text-sm text-muted-foreground">{activity.date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-          </div>
-          <div className="relative">
-            <div className="absolute top-1 -left-[34px] h-4 w-4 rounded-full bg-primary border-4 border-card"></div>
-            <ActivityCard activity={activity} />
-          </div>
-        </div>
+      {mockActivities.map((activity) => (
+        <TimelineItem key={activity.id} activity={activity} />
       ))}
     </div>
   );
